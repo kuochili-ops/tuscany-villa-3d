@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Øresundståg 4513 — 3D Model Viewer</title>
+  <title>Tuscan Stone Villa — 3D Estate Viewer</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { width: 100%; height: 100%; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #14181f; color: #f1f5f9; }
+    html, body { width: 100%; height: 100%; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #1e3a5f; color: #f8fafc; }
     #canvas-container { width: 100%; height: 100%; position: relative; }
 
-    /* Top-left collapsible info pill */
     .top-left { position: fixed; top: 14px; left: 14px; z-index: 20; display: flex; flex-direction: column; gap: 8px; }
     .pill-btn {
-      background: rgba(18, 22, 30, 0.82);
+      background: rgba(20, 26, 34, 0.80);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #f8fafc;
       padding: 8px 14px;
       border-radius: 999px;
@@ -28,15 +27,16 @@
       transition: background 0.18s, transform 0.15s;
       text-decoration: none;
     }
-    .pill-btn:hover { background: rgba(34, 42, 56, 0.92); transform: translateY(-1px); }
-    .pill-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 8px #ef4444; }
+    .pill-btn:hover { background: rgba(34, 44, 58, 0.92); transform: translateY(-1px); }
+    .pill-dot { width: 8px; height: 8px; border-radius: 50%; background: #d97706; box-shadow: 0 0 8px #f59e0b; }
+
     .info-card {
-      background: rgba(16, 20, 28, 0.88);
+      background: rgba(18, 24, 32, 0.88);
       backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 14px;
       padding: 14px 16px;
-      width: 280px;
+      width: 290px;
       font-size: 12.5px;
       line-height: 1.55;
       color: #cbd5e1;
@@ -47,23 +47,21 @@
     .info-card h3 { font-size: 14px; color: #fff; margin-bottom: 6px; }
     .info-card .meta { color: #94a3b8; font-size: 11.5px; margin-top: 8px; }
 
-    /* Top-right download button */
     .top-right { position: fixed; top: 14px; right: 14px; z-index: 20; display: flex; gap: 8px; }
-    .download-btn { background: rgba(204, 34, 40, 0.9); border-color: rgba(255,255,255,0.22); }
-    .download-btn:hover { background: rgba(225, 42, 48, 0.98); }
+    .download-btn { background: rgba(180, 83, 9, 0.92); border-color: rgba(255,255,255,0.24); }
+    .download-btn:hover { background: rgba(217, 119, 6, 0.98); }
 
-    /* Bottom collapsible settings bar */
     .bottom-center {
       position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
       z-index: 20; display: flex; flex-direction: column; align-items: center; gap: 8px;
     }
     .controls-panel {
-      background: rgba(16, 20, 28, 0.88);
+      background: rgba(18, 24, 32, 0.88);
       backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 14px;
       padding: 12px;
-      max-width: 500px;
+      max-width: 520px;
       width: calc(100vw - 32px);
       display: none;
       flex-direction: column;
@@ -84,30 +82,11 @@
       transition: all 0.15s;
     }
     .ctrl-btn:hover { background: rgba(255,255,255,0.16); }
-    .ctrl-btn.active { background: #cc2228; border-color: #ef4444; color: #fff; font-weight: 600; }
+    .ctrl-btn.active { background: #b45309; border-color: #f59e0b; color: #fff; font-weight: 600; }
 
-    .bottom-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .launch-btn {
-      background: rgba(22, 163, 74, 0.92);
-      border-color: rgba(255, 255, 255, 0.25);
-    }
-    .launch-btn:hover:not(:disabled) {
-      background: rgba(34, 197, 94, 0.98);
-    }
-    .launch-btn.busy {
-      background: rgba(217, 119, 6, 0.9);
-      cursor: default;
-      opacity: 0.92;
-    }
     #loading {
       position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
-      background: rgba(14, 18, 25, 0.92); z-index: 30; font-size: 15px; color: #e2e8f0;
+      background: rgba(18, 28, 42, 0.92); z-index: 30; font-size: 15px; color: #f1f5f9;
       transition: opacity 0.35s;
     }
     #loading.hidden { opacity: 0; pointer-events: none; }
@@ -122,43 +101,41 @@
   </script>
 </head>
 <body>
-  <div id="loading">載入 Øresundståg 4513 3D 模型中...</div>
+  <div id="loading">載入托斯卡尼石屋莊園 3D 模型中...</div>
   <div id="canvas-container"></div>
 
   <div class="top-left">
-    <button class="pill-btn" id="info-toggle"><span class="pill-dot"></span>Øresundståg 4513</button>
+    <button class="pill-btn" id="info-toggle"><span class="pill-dot"></span>托斯卡尼石屋莊園</button>
     <div class="info-card" id="info-card">
-      <h3>Øresundståg X31K (4513)</h3>
-      <p>依據照片製作的程序化 glTF 2.0 (<code>.glb</code>) 3D 列車模型，包含經典黑色橡膠貫通門車頭（Gummitryne）、4513 編號、頭尾燈、連結器、紅色車門識別條、集電弓與轉向架。</p>
+      <h3>Tuscan Stone Farmhouse (Casale)</h3>
+      <p>依據兩張托斯卡尼莊園照片建構的 glTF 2.0 (<code>.glb</code>) 3D 建築群，包含二層石砌主屋、紅瓦斜屋頂、二樓石柱陽台與花盆、一樓拱廊、遠處暖橘小屋、原木庭院長椅、三角架烤爐、碎石車道、薰衣草灌木、地中海傘松與絲柏樹。</p>
       <div class="meta" id="model-stats">拖曳旋轉 · 滾輪縮放 · 右鍵平移</div>
     </div>
   </div>
 
   <div class="top-right">
-    <a class="pill-btn download-btn" href="./oresundstag_4513.glb" download="oresundstag_4513.glb">⬇ 下載 .glb 模型</a>
+    <a class="pill-btn download-btn" href="./tuscany_villa.glb" download="tuscany_villa.glb">⬇ 下載 .glb 模型</a>
   </div>
 
   <div class="bottom-center">
     <div class="controls-panel" id="controls-panel">
       <div class="ctrl-row">
         <div class="ctrl-label">視角預設 Camera</div>
-        <button class="ctrl-btn active" data-cam="photo">照片視角</button>
-        <button class="ctrl-btn" data-cam="nose">車頭 4513 特寫</button>
-        <button class="ctrl-btn" data-cam="clock">月台招牌與時鐘</button>
-        <button class="ctrl-btn" data-cam="side">側面全景</button>
-        <button class="ctrl-btn" data-cam="roof">車頂集電弓</button>
+        <button class="ctrl-btn active" data-cam="photo1">照片視角 1（主屋）</button>
+        <button class="ctrl-btn" data-cam="photo2">照片視角 2（莊園全景）</button>
+        <button class="ctrl-btn" data-cam="loggia">二樓石柱陽台</button>
+        <button class="ctrl-btn" data-cam="garden">庭院烤爐與木椅</button>
+        <button class="ctrl-btn" data-cam="aerial">莊園空拍</button>
       </div>
       <div class="ctrl-row">
-        <div class="ctrl-label">場景模式 Scene</div>
-        <button class="ctrl-btn active" data-scene="station">車站月台場景</button>
-        <button class="ctrl-btn" data-scene="studio">純淨展示台</button>
+        <div class="ctrl-label">天色與光影 Atmosphere</div>
+        <button class="ctrl-btn active" data-time="day">☀️ 托斯卡尼晴空</button>
+        <button class="ctrl-btn" data-time="sunset">🌅 黃金夕陽</button>
+        <button class="ctrl-btn" data-time="twilight">🌙 黃昏夜燈</button>
         <button class="ctrl-btn" id="btn-autorotate">自動旋轉：關</button>
       </div>
     </div>
-    <div class="bottom-bar">
-      <button class="pill-btn launch-btn" id="launch-btn">🚆 起動發車</button>
-      <button class="pill-btn" id="settings-toggle">⚙️ 設定・照片視角</button>
-    </div>
+    <button class="pill-btn" id="settings-toggle">⚙️ 設定・照片視角 1</button>
   </div>
 
   <script type="module">
@@ -168,11 +145,10 @@
 
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x9aa6b2);
-    scene.fog = new THREE.FogExp2(0x9aa6b2, 0.011);
+    scene.fog = new THREE.FogExp2(0x7ca7d9, 0.0042);
 
-    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 300);
-    camera.position.set(5.6, 2.35, 24.5);
+    const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 450);
+    camera.position.set(1.2, 2.5, 16.5);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
@@ -186,422 +162,478 @@
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
-    controls.target.set(0.2, 1.9, 10.5);
-    controls.maxPolarAngle = Math.PI * 0.495;
-    controls.minDistance = 3.5;
-    controls.maxDistance = 65;
+    controls.target.set(-2.2, 2.8, -1.2);
+    controls.maxPolarAngle = Math.PI * 0.492;
+    controls.minDistance = 4;
+    controls.maxDistance = 85;
 
-    // Lighting (overcast Nordic rainy daylight)
-    const hemiLight = new THREE.HemisphereLight(0xdbe7f5, 0x3b4248, 1.35);
-    scene.add(hemiLight);
-
-    const dirLight = new THREE.DirectionalLight(0xffffff, 1.55);
-    dirLight.position.set(16, 26, 22);
-    dirLight.castShadow = true;
-    dirLight.shadow.mapSize.set(2048, 2048);
-    dirLight.shadow.camera.near = 2;
-    dirLight.shadow.camera.far = 90;
-    const d = 28;
-    dirLight.shadow.camera.left = -d;
-    dirLight.shadow.camera.right = d;
-    dirLight.shadow.camera.top = d;
-    dirLight.shadow.camera.bottom = -d;
-    dirLight.shadow.bias = -0.0005;
-    scene.add(dirLight);
-
-    const rimLight = new THREE.DirectionalLight(0xc8dcf0, 0.65);
-    rimLight.position.set(-18, 12, -16);
-    scene.add(rimLight);
-
-    // --- STATION DIORAMA GROUP ---
-    const stationGroup = new THREE.Group();
-    scene.add(stationGroup);
-
-    // Ballast ground
-    const groundGeo = new THREE.PlaneGeometry(140, 140);
-    const groundMat = new THREE.MeshStandardMaterial({ color: 0x3a3b3e, roughness: 0.92, metalness: 0.04 });
-    const ground = new THREE.Mesh(groundGeo, groundMat);
-    ground.rotation.x = -Math.PI / 2;
-    ground.position.y = -0.22;
-    ground.receiveShadow = true;
-    stationGroup.add(ground);
-
-    // Steel Rails (standard gauge 1.435m -> +/- 0.7175m)
-    const railMat = new THREE.MeshStandardMaterial({ color: 0x6f757c, metalness: 0.85, roughness: 0.28 });
-    const sleeperMat = new THREE.MeshStandardMaterial({ color: 0x52504d, roughness: 0.9 });
-    const railGeo = new THREE.BoxGeometry(0.075, 0.16, 96);
-    [-0.7175, 0.7175].forEach(rx => {
-      const rail = new THREE.Mesh(railGeo, railMat);
-      rail.position.set(rx, -0.08, -2);
-      rail.receiveShadow = true;
-      stationGroup.add(rail);
-    });
-    // Sleepers
-    const sleeperGeo = new THREE.BoxGeometry(2.45, 0.14, 0.24);
-    for (let sz = -44; sz <= 44; sz += 0.68) {
-      const sleeper = new THREE.Mesh(sleeperGeo, sleeperMat);
-      sleeper.position.set(0, -0.21, sz);
-      sleeper.receiveShadow = true;
-      stationGroup.add(sleeper);
-    }
-
-    // Wet Concrete Station Platform on +X side (matching photo!)
-    const platMat = new THREE.MeshStandardMaterial({ color: 0x7c7872, roughness: 0.42, metalness: 0.08 });
-    const plat = new THREE.Mesh(new THREE.BoxGeometry(6.5, 0.92, 92), platMat);
-    plat.position.set(1.62 + 3.25, 0.24, -2);
-    plat.receiveShadow = true;
-    stationGroup.add(plat);
-
-    // Yellow tactile warning dots along platform edge (iconic in photo!)
-    const dotGeo = new THREE.CylinderGeometry(0.085, 0.085, 0.012, 12);
-    const dotMat = new THREE.MeshStandardMaterial({ color: 0xe6b81c, roughness: 0.55 });
-    for (let dz = -30; dz <= 32; dz += 0.34) {
-      const dot = new THREE.Mesh(dotGeo, dotMat);
-      dot.position.set(2.38, 0.706, dz);
-      stationGroup.add(dot);
-    }
-    // White tactile paving strip
-    const whiteStrip = new THREE.Mesh(
-      new THREE.BoxGeometry(0.32, 0.01, 64),
-      new THREE.MeshStandardMaterial({ color: 0xd9d6ce, roughness: 0.6 })
-    );
-    whiteStrip.position.set(3.25, 0.705, 0);
-    stationGroup.add(whiteStrip);
-
-    // Overhead catenary contact wire at Y = 5.345
-    const wireMat = new THREE.MeshBasicMaterial({ color: 0x22262b });
-    const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 96, 6), wireMat);
-    wire.rotation.x = Math.PI / 2;
-    wire.position.set(0, 5.345, -2);
-    stationGroup.add(wire);
-
-    // --- PLATFORM SIGNS & LIVE STATION CLOCK ---
-    const poleMat = new THREE.MeshStandardMaterial({ color: 0x3a4048, metalness: 0.65, roughness: 0.38 });
-    const housingMat = new THREE.MeshStandardMaterial({ color: 0x22262c, metalness: 0.45, roughness: 0.45 });
-
-    // Helper: create crisp CanvasTexture
-    function makeCanvasTexture(w, h, drawFn) {
+    // --- PROCEDURAL SKY DOME WITH TUSCAN CUMULUS CLOUDS ---
+    function createSkyTexture(mode) {
       const c = document.createElement('canvas');
-      c.width = w; c.height = h;
+      c.width = 1024; c.height = 512;
       const ctx = c.getContext('2d');
-      drawFn(ctx, w, h);
+      const grad = ctx.createLinearGradient(0, 0, 0, 512);
+      if (mode === 'day') {
+        grad.addColorStop(0.0, '#1a4c96');
+        grad.addColorStop(0.42, '#3d79c7');
+        grad.addColorStop(0.75, '#8ab4e3');
+        grad.addColorStop(1.0, '#c8ddf2');
+      } else if (mode === 'sunset') {
+        grad.addColorStop(0.0, '#1e2f5c');
+        grad.addColorStop(0.38, '#6a5b7b');
+        grad.addColorStop(0.68, '#d97a4a');
+        grad.addColorStop(1.0, '#f6be7a');
+      } else {
+        grad.addColorStop(0.0, '#0a1226');
+        grad.addColorStop(0.50, '#152544');
+        grad.addColorStop(0.85, '#2b3e63');
+        grad.addColorStop(1.0, '#4a4c6e');
+      }
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1024, 512);
+
+      // Soft fluffy cumulus clouds
+      const cloudAlpha = mode === 'twilight' ? 0.14 : (mode === 'sunset' ? 0.45 : 0.72);
+      const cloudColor = mode === 'sunset' ? '255,214,175' : (mode === 'twilight' ? '130,150,185' : '255,255,255');
+      for (let i = 0; i < 42; i++) {
+        const cx = ((i * 197 + 80) % 1024);
+        const cy = 90 + ((i * 73) % 190);
+        const rx = 55 + (i % 5) * 28;
+        const ry = 22 + (i % 4) * 14;
+        const rg = ctx.createRadialGradient(cx, cy, rx * 0.1, cx, cy, rx);
+        rg.addColorStop(0, `rgba(${cloudColor},${cloudAlpha})`);
+        rg.addColorStop(1, `rgba(${cloudColor},0)`);
+        ctx.fillStyle = rg;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
       const tex = new THREE.CanvasTexture(c);
       tex.colorSpace = THREE.SRGBColorSpace;
-      tex.anisotropy = 4;
-      return { tex, canvas: c, ctx };
+      return tex;
     }
 
-    // 1. Platform "2 | 80" Sign + Station Name "Ørestad" (positioned on right platform near front, matching photo!)
-    const signGroup = new THREE.Group();
-    signGroup.position.set(3.55, 0.70, 17.8);
-    stationGroup.add(signGroup);
+    const skyMat = new THREE.MeshBasicMaterial({ map: createSkyTexture('day'), side: THREE.BackSide, fog: false });
+    const skyDome = new THREE.Mesh(new THREE.SphereGeometry(220, 32, 20), skyMat);
+    scene.add(skyDome);
 
-    // Support pole
-    const signPole = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.075, 3.55, 16), poleMat);
-    signPole.position.set(0, 1.775, 0);
-    signPole.castShadow = true;
-    signGroup.add(signPole);
+    // --- LIGHTING ---
+    const hemiLight = new THREE.HemisphereLight(0xdceeff, 0x3b5229, 1.05);
+    scene.add(hemiLight);
 
-    // Horizontal bracket bar (above the "2 | 80" sign so it hangs cleanly underneath)
-    const signBar = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.07, 0.07), poleMat);
-    signBar.position.set(-0.56, 3.53, 0);
-    signBar.castShadow = true;
-    signGroup.add(signBar);
+    const sunLight = new THREE.DirectionalLight(0xfff5e4, 2.15);
+    sunLight.position.set(28, 32, 24);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.set(2048, 2048);
+    sunLight.shadow.camera.near = 4;
+    sunLight.shadow.camera.far = 110;
+    const sd = 34;
+    sunLight.shadow.camera.left = -sd;
+    sunLight.shadow.camera.right = sd;
+    sunLight.shadow.camera.top = sd;
+    sunLight.shadow.camera.bottom = -sd;
+    sunLight.shadow.bias = -0.0005;
+    scene.add(sunLight);
 
-    // "2 | 80" double-sided sign board
-    const sign80Tex = makeCanvasTexture(512, 256, (ctx, w, h) => {
-      ctx.fillStyle = '#f4f6f8';
-      ctx.fillRect(0, 0, w, h);
-      // Left dark track badge "2"
-      ctx.fillStyle = '#181c22';
-      ctx.fillRect(0, 0, 145, h);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 138px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('2', 72, h / 2 + 6);
-      // Right bold "80"
-      ctx.fillStyle = '#11151c';
-      ctx.font = 'bold 172px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif';
-      ctx.fillText('80', 330, h / 2 + 8);
-      // Border
-      ctx.strokeStyle = '#252a33';
-      ctx.lineWidth = 10;
-      ctx.strokeRect(5, 5, w - 10, h - 10);
-    }).tex;
+    // Warm firepit light & glowing embers (activated in twilight/sunset!)
+    const fireLight = new THREE.PointLight(0xff7b29, 0, 14, 1.6);
+    fireLight.position.set(4.2, 1.05, 4.8);
+    scene.add(fireLight);
 
-    const sign80Mat = [
-      housingMat, housingMat, housingMat, housingMat,
-      new THREE.MeshStandardMaterial({ map: sign80Tex, roughness: 0.35 }),
-      new THREE.MeshStandardMaterial({ map: sign80Tex, roughness: 0.35 })
-    ];
-    const sign80Mesh = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.48, 0.06), sign80Mat);
-    sign80Mesh.position.set(-0.62, 3.24, 0);
-    sign80Mesh.castShadow = true;
-    signGroup.add(sign80Mesh);
+    const flameMat = new THREE.MeshBasicMaterial({ color: 0xff8c24, transparent: true, opacity: 0 });
+    const flameMesh = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.42, 8), flameMat);
+    flameMesh.position.set(4.2, 0.92, 4.8);
+    scene.add(flameMesh);
 
-    // Station Name Sign ("Ørestad") below the "2 | 80" sign
-    const stationNameTex = makeCanvasTexture(512, 140, (ctx, w, h) => {
-      ctx.fillStyle = '#17253a';
-      ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = '#cc2228';
-      ctx.fillRect(0, 0, 22, h);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 68px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('Ørestad', w / 2 + 10, h / 2 + 2);
-      ctx.strokeStyle = '#334155';
-      ctx.lineWidth = 6;
-      ctx.strokeRect(3, 3, w - 6, h - 6);
-    }).tex;
-
-    const stationNameMat = [
-      housingMat, housingMat, housingMat, housingMat,
-      new THREE.MeshStandardMaterial({ map: stationNameTex, roughness: 0.38 }),
-      new THREE.MeshStandardMaterial({ map: stationNameTex, roughness: 0.38 })
-    ];
-    const stationNameMesh = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.30, 0.055), stationNameMat);
-    stationNameMesh.position.set(-0.62, 2.74, 0);
-    stationNameMesh.castShadow = true;
-    signGroup.add(stationNameMesh);
-
-    // Live Digital Departure Display below station name
-    const depBoard = makeCanvasTexture(512, 220, () => {});
-    const depMat = [
-      housingMat, housingMat, housingMat, housingMat,
-      new THREE.MeshStandardMaterial({ map: depBoard.tex, emissive: new THREE.Color(0xffffff), emissiveMap: depBoard.tex, emissiveIntensity: 0.55, roughness: 0.2 }),
-      new THREE.MeshStandardMaterial({ map: depBoard.tex, emissive: new THREE.Color(0xffffff), emissiveMap: depBoard.tex, emissiveIntensity: 0.55, roughness: 0.2 })
-    ];
-    const depMesh = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.46, 0.08), depMat);
-    depMesh.position.set(-0.62, 2.26, 0);
-    depMesh.castShadow = true;
-    signGroup.add(depMesh);
-
-    let lastDepSec = -1;
-    let lastDepState = '';
-    let trainState = 'docked'; // 'docked' | 'departing' | 'waiting' | 'arriving'
-    function updateDepartureBoard(now, force = false) {
-      const sec = now.getSeconds();
-      if (!force && sec === lastDepSec && trainState === lastDepState) return;
-      lastDepSec = sec;
-      lastDepState = trainState;
-      const ctx = depBoard.ctx;
-      const w = depBoard.canvas.width, h = depBoard.canvas.height;
-      const hh = String(now.getHours()).padStart(2, '0');
-      const mm = String(now.getMinutes()).padStart(2, '0');
-      const ss = String(sec).padStart(2, '0');
-
-      ctx.fillStyle = '#0c1118';
-      ctx.fillRect(0, 0, w, h);
-      // Header bar
-      ctx.fillStyle = '#1b2636';
-      ctx.fillRect(0, 0, w, 54);
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = 'bold 26px "Segoe UI", Arial, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('SPOR 2 · ØRESUNDSTÅG', 18, 28);
-      // Live digital clock on top right
-      ctx.fillStyle = '#fbbf24';
-      ctx.font = 'bold 30px Consolas, monospace';
-      ctx.textAlign = 'right';
-      ctx.fillText(`${hh}:${mm}:${ss}`, w - 18, 28);
-
-      // Train info rows
-      ctx.textAlign = 'left';
-      ctx.fillStyle = '#f8fafc';
-      ctx.font = 'bold 36px "Segoe UI", Arial, sans-serif';
-      ctx.fillText('4513  København H', 18, 106);
-
-      if (trainState === 'departing') {
-        ctx.fillStyle = '#fbbf24';
-        ctx.font = 'bold 26px "Segoe UI", Arial, sans-serif';
-        ctx.fillText('● AFGÅR · 列車離站中', 18, 168);
-      } else if (trainState === 'waiting') {
-        ctx.fillStyle = '#38bdf8';
-        ctx.font = 'bold 26px "Segoe UI", Arial, sans-serif';
-        ctx.fillText('● NÆSTE TOG · 即將進站', 18, 168);
-      } else if (trainState === 'arriving') {
-        ctx.fillStyle = '#a3e635';
-        ctx.font = 'bold 26px "Segoe UI", Arial, sans-serif';
-        ctx.fillText('● ANKOMMER · 列車進站中', 18, 168);
-      } else {
-        ctx.fillStyle = '#22c55e';
-        ctx.font = 'bold 26px "Segoe UI", Arial, sans-serif';
-        ctx.fillText('● I RUTE  ·  Næste: Tårnby', 18, 168);
+    // --- DAISY-DOTTED TUSCAN LAWN ---
+    function createLawnTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#3f6a28';
+      ctx.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 2400; i++) {
+        const x = (i * 137) % 512;
+        const y = (i * 293) % 512;
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(84,126,45,0.35)' : 'rgba(42,74,24,0.35)';
+        ctx.fillRect(x, y, 4, 4);
       }
-
-      ctx.strokeStyle = '#334155';
-      ctx.lineWidth = 6;
-      ctx.strokeRect(3, 3, w - 6, h - 6);
-      depBoard.tex.needsUpdate = true;
+      // Tiny white Tuscan lawn daisies (matching photo 2!)
+      for (let i = 0; i < 160; i++) {
+        const x = (i * 179 + 23) % 512;
+        const y = (i * 251 + 41) % 512;
+        ctx.fillStyle = 'rgba(250,252,245,0.82)';
+        ctx.beginPath();
+        ctx.arc(x, y, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(22, 22);
+      return tex;
     }
 
-    // 2. Classic Round Double-Sided Railway Station Clock (syncs to live local time!)
-    const clockGroup = new THREE.Group();
-    clockGroup.position.set(4.55, 0.70, 14.8);
-    stationGroup.add(clockGroup);
-
-    const clockPole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 3.65, 16), poleMat);
-    clockPole.position.set(0, 1.825, 0);
-    clockPole.castShadow = true;
-    clockGroup.add(clockPole);
-
-    const clockArm = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.07, 0.07), poleMat);
-    clockArm.position.set(-0.28, 3.25, 0);
-    clockGroup.add(clockArm);
-
-    const clockHead = new THREE.Group();
-    clockHead.position.set(-0.62, 3.25, 0);
-    clockGroup.add(clockHead);
-
-    // Cylindrical clock casing
-    const clockCasing = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.16, 40), housingMat);
-    clockCasing.rotation.x = Math.PI / 2;
-    clockCasing.castShadow = true;
-    clockHead.add(clockCasing);
-
-    // Classic European railway clock dial texture
-    const clockDialTex = makeCanvasTexture(512, 512, (ctx, w, h) => {
-      const cx = w / 2, cy = h / 2, r = w * 0.46;
-      ctx.fillStyle = '#f8fafc';
-      ctx.beginPath();
-      ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Subtle inner shadow ring
-      ctx.strokeStyle = '#cbd5e1';
-      ctx.lineWidth = 8;
-      ctx.stroke();
-
-      // 60 minute ticks & 12 bold hour ticks (DSB / Mondaine railway style)
-      for (let i = 0; i < 60; i++) {
-        const ang = (i / 60) * Math.PI * 2;
-        const isHour = i % 5 === 0;
-        const inner = isHour ? r * 0.72 : r * 0.85;
-        const outer = r * 0.93;
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(ang);
-        ctx.fillStyle = '#111827';
-        const tw = isHour ? 16 : 5;
-        ctx.fillRect(-tw / 2, -outer, tw, outer - inner);
-        ctx.restore();
-      }
-    }).tex;
-
-    const dialGeo = new THREE.CircleGeometry(0.425, 40);
-    const dialMat = new THREE.MeshStandardMaterial({ map: clockDialTex, roughness: 0.25, metalness: 0.05 });
-
-    // Build both front (+Z) and back (-Z) faces with live rotating hands
-    const clockHands = [];
-    const blackHandMat = new THREE.MeshStandardMaterial({ color: 0x11151c, roughness: 0.4 });
-    const redHandMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.3 });
-
-    [1, -1].forEach((dir) => {
-      const faceGroup = new THREE.Group();
-      faceGroup.position.z = dir * 0.082;
-      if (dir < 0) faceGroup.rotation.y = Math.PI;
-      clockHead.add(faceGroup);
-
-      const dial = new THREE.Mesh(dialGeo, dialMat);
-      faceGroup.add(dial);
-
-      // Hour hand pivot
-      const hourPivot = new THREE.Group();
-      hourPivot.position.z = 0.008;
-      const hourMesh = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.24, 0.008), blackHandMat);
-      hourMesh.position.y = 0.095;
-      hourPivot.add(hourMesh);
-      faceGroup.add(hourPivot);
-
-      // Minute hand pivot
-      const minPivot = new THREE.Group();
-      minPivot.position.z = 0.015;
-      const minMesh = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.35, 0.008), blackHandMat);
-      minMesh.position.y = 0.145;
-      minPivot.add(minMesh);
-      faceGroup.add(minPivot);
-
-      // Red railway second hand with lollipop circle tip
-      const secPivot = new THREE.Group();
-      secPivot.position.z = 0.022;
-      const secStem = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.34, 0.006), redHandMat);
-      secStem.position.y = 0.11;
-      secPivot.add(secStem);
-      const secDot = new THREE.Mesh(new THREE.CircleGeometry(0.032, 18), redHandMat);
-      secDot.position.set(0, 0.26, 0.004);
-      secPivot.add(secDot);
-      faceGroup.add(secPivot);
-
-      // Center pin
-      const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.028, 16), redHandMat);
-      pin.rotation.x = Math.PI / 2;
-      pin.position.z = 0.014;
-      faceGroup.add(pin);
-
-      clockHands.push({ hourPivot, minPivot, secPivot });
-    });
-
-    function updateStationClock() {
-      const now = new Date();
-      const s = now.getSeconds() + now.getMilliseconds() / 1000;
-      const m = now.getMinutes() + s / 60;
-      const h = (now.getHours() % 12) + m / 60;
-      // Clockwise rotation around +Z is negative Z angle
-      const secAngle = -(s / 60) * Math.PI * 2;
-      const minAngle = -(m / 60) * Math.PI * 2;
-      const hrAngle = -(h / 12) * Math.PI * 2;
-      for (const ch of clockHands) {
-        ch.hourPivot.rotation.z = hrAngle;
-        ch.minPivot.rotation.z = minAngle;
-        ch.secPivot.rotation.z = secAngle;
-      }
-      updateDepartureBoard(now);
-    }
-    updateStationClock();
-
-    // --- STUDIO FLOOR GROUP ---
-    const studioGroup = new THREE.Group();
-    studioGroup.visible = false;
-    const studioFloor = new THREE.Mesh(
-      new THREE.CircleGeometry(45, 64),
-      new THREE.MeshStandardMaterial({ color: 0x232934, roughness: 0.38, metalness: 0.25 })
+    const lawn = new THREE.Mesh(
+      new THREE.PlaneGeometry(240, 240),
+      new THREE.MeshStandardMaterial({ map: createLawnTexture(), roughness: 0.94, metalness: 0.02 })
     );
-    studioFloor.rotation.x = -Math.PI / 2;
-    studioFloor.position.y = -0.005;
-    studioFloor.receiveShadow = true;
-    studioGroup.add(studioFloor);
-    const grid = new THREE.GridHelper(60, 60, 0x3b485c, 0x28313f);
-    grid.position.y = 0.002;
-    studioGroup.add(grid);
-    scene.add(studioGroup);
+    lawn.rotation.x = -Math.PI / 2;
+    lawn.receiveShadow = true;
+    scene.add(lawn);
 
-    // --- LOAD GLB ---
-    let trainModel = null;
+    // Stepping stones from portico across the lawn (photo 1 & 2!)
+    const stepStoneMat = new THREE.MeshStandardMaterial({ color: 0x9b8e7b, roughness: 0.88 });
+    for (let i = 0; i < 8; i++) {
+      const s = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.05, 7), stepStoneMat);
+      s.position.set(-2.5 + i * 0.55, 0.025, 4.6 + i * 0.95);
+      s.rotation.y = i * 0.7;
+      s.receiveShadow = true;
+      scene.add(s);
+    }
+
+    // --- CURVED WHITE GRAVEL DRIVEWAY + LIMESTONE BORDER ROCKS (photo 2!) ---
+    const gravelMat = new THREE.MeshStandardMaterial({ color: 0xc9c3b6, roughness: 0.92 });
+    const rockMat = new THREE.MeshStandardMaterial({ color: 0xd9d2c4, roughness: 0.85 });
+    for (let i = 0; i < 26; i++) {
+      const t = i / 25;
+      const gz = 24 - t * 44;
+      const gx = 19.5 - Math.sin(t * Math.PI * 0.75) * 4.5 - t * 2.5;
+      const seg = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.2, 0.04, 14), gravelMat);
+      seg.position.set(gx, 0.02, gz);
+      seg.receiveShadow = true;
+      scene.add(seg);
+      // White limestone border stones along right edge of driveway
+      if (i % 2 === 0) {
+        const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.34, 0), rockMat);
+        rock.scale.set(1.2, 0.6, 1.0);
+        rock.position.set(gx + 2.2, 0.14, gz);
+        rock.rotation.y = i;
+        rock.castShadow = true;
+        scene.add(rock);
+      }
+    }
+
+    // --- 3D LAWN DAISIES & WILDFLOWERS (InstancedMesh for crisp 60fps detail!) ---
+    const daisyCount = 420;
+    const petalGeo = new THREE.CylinderGeometry(0.058, 0.042, 0.015, 7);
+    const centerGeo = new THREE.SphereGeometry(0.024, 6, 5);
+    const stemGeo = new THREE.CylinderGeometry(0.006, 0.008, 0.09, 4);
+    const petalMat = new THREE.MeshStandardMaterial({ color: 0xfafaf2, roughness: 0.7 });
+    const centerMat = new THREE.MeshStandardMaterial({ color: 0xf4c430, roughness: 0.6 });
+    const stemMat = new THREE.MeshStandardMaterial({ color: 0x3b6926, roughness: 0.85 });
+
+    const daisyPetals = new THREE.InstancedMesh(petalGeo, petalMat, daisyCount);
+    const daisyCenters = new THREE.InstancedMesh(centerGeo, centerMat, daisyCount);
+    const daisyStems = new THREE.InstancedMesh(stemGeo, stemMat, daisyCount);
+    const dummy = new THREE.Object3D();
+
+    let placed = 0;
+    let seed = 1337;
+    function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    while (placed < daisyCount) {
+      const fx = -10 + rand() * 26;
+      const fz = -2 + rand() * 21;
+      // Keep strictly off the house patio, stepping stones, and curved gravel driveway
+      if (fx < 3.2 && fz < 4.9) continue;
+      // Exclude stepping stones path (-2.5 + i*0.55, 4.6 + i*0.95)
+      const stepT = (fz - 4.6) / 7.6;
+      if (stepT > -0.15 && stepT < 1.15) {
+        const sx = -2.5 + stepT * 4.4;
+        if (Math.abs(fx - sx) < 0.72) continue;
+      }
+      // Exclude curved gravel driveway
+      const driveT = (24 - fz) / 44;
+      if (driveT >= -0.05 && driveT <= 1.05) {
+        const driveX = 19.5 - Math.sin(Math.max(0, Math.min(1, driveT)) * Math.PI * 0.75) * 4.5 - driveT * 2.5;
+        if (Math.abs(fx - driveX) < 2.65) continue;
+      }
+      const sc = 0.75 + rand() * 0.65;
+      const tiltX = (rand() - 0.5) * 0.35;
+      const tiltZ = (rand() - 0.5) * 0.35;
+      const stemH = 0.075 * sc;
+
+      dummy.position.set(fx, stemH * 0.5, fz);
+      dummy.rotation.set(tiltX, rand() * Math.PI * 2, tiltZ);
+      dummy.scale.set(sc, sc, sc);
+      dummy.updateMatrix();
+      daisyStems.setMatrixAt(placed, dummy.matrix);
+
+      dummy.position.set(fx, stemH + 0.015, fz);
+      dummy.updateMatrix();
+      daisyPetals.setMatrixAt(placed, dummy.matrix);
+
+      dummy.position.set(fx, stemH + 0.028, fz);
+      dummy.updateMatrix();
+      daisyCenters.setMatrixAt(placed, dummy.matrix);
+      placed++;
+    }
+    scene.add(daisyStems, daisyPetals, daisyCenters);
+
+    // --- RICH TUSCAN LAVENDER & ROSEMARY BUSHES (silvery foliage + upright purple flower spikes!) ---
+    const lavLeafMats = [
+      new THREE.MeshStandardMaterial({ color: 0x6b7f69, roughness: 0.90 }),
+      new THREE.MeshStandardMaterial({ color: 0x586d57, roughness: 0.92 }),
+      new THREE.MeshStandardMaterial({ color: 0x7e917b, roughness: 0.88 })
+    ];
+    const lavSpikeMats = [
+      new THREE.MeshStandardMaterial({ color: 0x7b5ca8, roughness: 0.80 }),
+      new THREE.MeshStandardMaterial({ color: 0x9173c2, roughness: 0.78 }),
+      new THREE.MeshStandardMaterial({ color: 0x62468f, roughness: 0.82 })
+    ];
+    const swayGroups = [];
+
+    function addLavenderBush(x, z, scale = 1.0) {
+      const g = new THREE.Group();
+      g.position.set(x, 0, z);
+      // Organic mound of 14 small irregular silvery-sage foliage tufts
+      for (let i = 0; i < 14; i++) {
+        const ang = (i / 14) * Math.PI * 2 + (rand() - 0.5) * 0.4;
+        const rad = (0.18 + rand() * 0.62) * scale;
+        const r = (0.20 + rand() * 0.16) * scale;
+        const tuft = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 1), lavLeafMats[i % lavLeafMats.length]);
+        tuft.scale.set(1.15, 0.82 + rand() * 0.35, 1.15);
+        tuft.position.set(Math.cos(ang) * rad, r * 0.72 + rand() * 0.16 * scale, Math.sin(ang) * rad);
+        tuft.rotation.set(rand(), rand(), rand());
+        tuft.castShadow = true;
+        tuft.receiveShadow = true;
+        g.add(tuft);
+      }
+      // 22 slender upright purple lavender flower spikes rising from the foliage
+      for (let i = 0; i < 22; i++) {
+        const ang = rand() * Math.PI * 2;
+        const rad = rand() * 0.78 * scale;
+        const h = (0.28 + rand() * 0.24) * scale;
+        const spike = new THREE.Mesh(new THREE.ConeGeometry(0.032 * scale, h, 5), lavSpikeMats[i % lavSpikeMats.length]);
+        spike.position.set(Math.cos(ang) * rad, (0.36 + rand() * 0.22) * scale + h * 0.4, Math.sin(ang) * rad);
+        spike.rotation.set((rand() - 0.5) * 0.42, rand() * Math.PI, (rand() - 0.5) * 0.42);
+        spike.castShadow = true;
+        g.add(spike);
+      }
+      scene.add(g);
+      swayGroups.push({ obj: g, phase: rand() * 6.28, amp: 0.012 });
+    }
+
+    // Foreground right lavender & rosemary border (photo 2!)
+    addLavenderBush(11.4, 13.6, 1.22);
+    addLavenderBush(12.8, 11.8, 1.30);
+    addLavenderBush(13.8, 9.8, 1.18);
+    addLavenderBush(14.5, 7.8, 1.05);
+    addLavenderBush(15.0, 5.8, 0.95);
+    // Midground lavender hedge separating lawn from cottage (photo 1 & 2!)
+    for (let lx = 4.8; lx <= 12.6; lx += 1.45) {
+      addLavenderBush(lx, -1.6 + (rand() - 0.5) * 0.4, 0.85 + rand() * 0.22);
+    }
+
+    // --- BLOOMING TUSCAN GERANIUMS & FLOWER CLUSTERS (2nd-floor loggia & porch pots!) ---
+    const flowerMats = [
+      new THREE.MeshStandardMaterial({ color: 0xd9383a, roughness: 0.72 }), // Tuscan red geranium
+      new THREE.MeshStandardMaterial({ color: 0xeb6440, roughness: 0.72 }), // warm coral
+      new THREE.MeshStandardMaterial({ color: 0xf4b942, roughness: 0.70 })  // golden marigold
+    ];
+    const brightLeafMat = new THREE.MeshStandardMaterial({ color: 0x3b6e2d, roughness: 0.82 });
+
+    function addFlowerPotCluster(x, y, z, scale = 1.0) {
+      const g = new THREE.Group();
+      g.position.set(x, y, z);
+      for (let i = 0; i < 7; i++) {
+        const a = (i / 7) * Math.PI * 2;
+        const leaf = new THREE.Mesh(new THREE.DodecahedronGeometry(0.11 * scale, 1), brightLeafMat);
+        leaf.scale.set(1.2, 0.65, 1.2);
+        leaf.position.set(Math.cos(a) * 0.12 * scale, 0.05 * scale, Math.sin(a) * 0.12 * scale);
+        g.add(leaf);
+      }
+      for (let i = 0; i < 9; i++) {
+        const a = rand() * Math.PI * 2;
+        const r = rand() * 0.16 * scale;
+        const bloom = new THREE.Mesh(new THREE.DodecahedronGeometry(0.052 * scale, 0), flowerMats[i % flowerMats.length]);
+        bloom.position.set(Math.cos(a) * r, (0.12 + rand() * 0.12) * scale, Math.sin(a) * r);
+        g.add(bloom);
+      }
+      scene.add(g);
+    }
+    // 2nd-floor loggia terracotta pots (matching GLB pot positions!)
+    addFlowerPotCluster(-1.45, 4.46, 2.79, 1.05);
+    addFlowerPotCluster(0.00, 4.46, 2.79, 1.05);
+    // Entrance large terracotta pot next to right doorway
+    addFlowerPotCluster(0.65, 0.65, 3.15, 1.55);
+    // Small flower clusters along the peach cottage front wall (photo 1 & 2!)
+    addFlowerPotCluster(10.0, 0.18, -10.3, 1.6);
+    addFlowerPotCluster(14.6, 0.18, -10.3, 1.6);
+
+    // --- DETAILED TUSCAN TREES (MULTI-LAYERED ITALIAN CYPRESS & BRANCHED UMBRELLA PINES!) ---
+    const trunkMat = new THREE.MeshStandardMaterial({ color: 0x523b2c, roughness: 0.94 });
+    const barkLightMat = new THREE.MeshStandardMaterial({ color: 0x6b4d39, roughness: 0.92 });
+    const pineLeafMats = [
+      new THREE.MeshStandardMaterial({ color: 0x355426, roughness: 0.86 }),
+      new THREE.MeshStandardMaterial({ color: 0x42662e, roughness: 0.84 }),
+      new THREE.MeshStandardMaterial({ color: 0x2b451f, roughness: 0.88 })
+    ];
+    const cypressMats = [
+      new THREE.MeshStandardMaterial({ color: 0x243d1d, roughness: 0.88 }),
+      new THREE.MeshStandardMaterial({ color: 0x2f4d26, roughness: 0.86 }),
+      new THREE.MeshStandardMaterial({ color: 0x1d3317, roughness: 0.90 })
+    ];
+
+    // Detailed Tall Italian Cypress (layered organic flame-shaped tufts!)
+    function addCypress(x, z, h = 11.5) {
+      const g = new THREE.Group();
+      g.position.set(x, 0, z);
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.28, h * 0.22, 10), trunkMat);
+      trunk.position.y = h * 0.11;
+      trunk.castShadow = true;
+      g.add(trunk);
+
+      // 16 overlapping organic foliage tiers tapering into a natural cypress spire
+      const tiers = 16;
+      for (let i = 0; i < tiers; i++) {
+        const t = i / (tiers - 1); // 0 bottom -> 1 tip
+        const y = h * (0.16 + t * 0.82);
+        // Classic Italian cypress flame profile: swells quickly at base, tapers smoothly to point
+        const radius = Math.sin(Math.pow(1 - t, 0.72) * Math.PI * 0.85) * 1.12 + (1 - t) * 0.22;
+        const segs = i < tiers - 2 ? 3 : 1;
+        for (let k = 0; k < segs; k++) {
+          const ang = (k / segs) * Math.PI * 2 + i * 1.1;
+          const off = segs > 1 ? radius * 0.26 : 0;
+          const tuft = new THREE.Mesh(
+            new THREE.DodecahedronGeometry(Math.max(0.16, radius * 0.78), 1),
+            cypressMats[(i + k) % cypressMats.length]
+          );
+          tuft.scale.set(0.95, 1.38, 0.95);
+          tuft.position.set(Math.cos(ang) * off, y, Math.sin(ang) * off);
+          tuft.rotation.set(rand() * 0.3, rand() * Math.PI, rand() * 0.3);
+          tuft.castShadow = true;
+          tuft.receiveShadow = true;
+          g.add(tuft);
+        }
+      }
+      scene.add(g);
+      swayGroups.push({ obj: g, phase: rand() * 6.28, amp: 0.008 });
+    }
+    addCypress(21.2, 4.2, 12.4);
+    addCypress(-17.2, -5.8, 9.8);
+    addCypress(17.6, -18.5, 9.2);
+
+    // Detailed Mediterranean Umbrella Stone Pine (forked branches + lush layered needle clouds!)
+    function addUmbrellaPine(x, z, scale = 1.0) {
+      const g = new THREE.Group();
+      g.position.set(x, 0, z);
+
+      // Slightly curved main trunk
+      const trunkBot = new THREE.Mesh(new THREE.CylinderGeometry(0.36 * scale, 0.52 * scale, 3.6 * scale, 12), trunkMat);
+      trunkBot.position.set(0, 1.8 * scale, 0);
+      trunkBot.castShadow = true;
+      g.add(trunkBot);
+
+      const trunkTop = new THREE.Mesh(new THREE.CylinderGeometry(0.28 * scale, 0.36 * scale, 2.4 * scale, 10), barkLightMat);
+      trunkTop.position.set(0.12 * scale, 4.6 * scale, -0.08 * scale);
+      trunkTop.rotation.z = -0.06;
+      trunkTop.castShadow = true;
+      g.add(trunkTop);
+
+      // 5 spreading structural limbs reaching into the umbrella crown
+      const limbs = [
+        [0.0, 5.4, 0.0, -2.6, 6.8, 1.4],
+        [0.1, 5.5, 0.0, 2.8, 6.9, -1.0],
+        [0.0, 5.4, 0.0, 0.5, 7.0, -2.5],
+        [0.1, 5.3, 0.0, -0.9, 6.6, 2.4],
+        [0.1, 5.6, 0.0, 1.8, 7.1, 1.9]
+      ];
+      limbs.forEach(([x0, y0, z0, x1, y1, z1]) => {
+        const a = new THREE.Vector3(x0 * scale, y0 * scale, z0 * scale);
+        const b = new THREE.Vector3(x1 * scale, y1 * scale, z1 * scale);
+        const dir = new THREE.Vector3().subVectors(b, a);
+        const len = dir.length();
+        const limb = new THREE.Mesh(new THREE.CylinderGeometry(0.11 * scale, 0.21 * scale, len, 8), trunkMat);
+        limb.position.copy(a).addScaledVector(dir, 0.5);
+        limb.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+        limb.castShadow = true;
+        g.add(limb);
+      });
+
+      // 20 rich overlapping needle-cluster clouds forming the broad Tuscan umbrella crown
+      const crownClusters = [
+        [0, 7.7, 0, 2.8, 1.5], [-1.8, 7.4, 0.8, 2.3, 1.3], [1.9, 7.5, -0.6, 2.4, 1.3],
+        [-3.2, 6.8, 1.3, 2.1, 1.15], [3.3, 6.9, -1.0, 2.1, 1.15], [0.4, 7.2, -2.6, 2.2, 1.2],
+        [-1.0, 7.0, 2.5, 2.1, 1.15], [2.1, 7.1, 2.0, 2.0, 1.1], [-2.5, 7.1, -1.8, 2.0, 1.15],
+        [2.6, 7.2, 0.9, 1.9, 1.1], [-0.4, 8.2, -0.4, 2.2, 1.25], [1.2, 8.0, 0.6, 1.9, 1.1],
+        [-1.5, 7.9, -0.8, 1.9, 1.1], [0.2, 6.7, 3.2, 1.6, 0.95], [3.6, 6.5, 0.4, 1.6, 0.95],
+        [-3.6, 6.5, -0.3, 1.7, 0.95], [-1.8, 6.6, -2.9, 1.6, 0.95], [1.7, 6.7, -2.7, 1.7, 0.95]
+      ];
+      crownClusters.forEach(([ox, oy, oz, rx, ry], idx) => {
+        const puff = new THREE.Mesh(
+          new THREE.DodecahedronGeometry(1, 2),
+          pineLeafMats[idx % pineLeafMats.length]
+        );
+        puff.scale.set(rx * scale, ry * scale, rx * 0.92 * scale);
+        puff.position.set(ox * scale, oy * scale, oz * scale);
+        puff.rotation.set(rand() * 0.4, rand() * Math.PI, rand() * 0.4);
+        puff.castShadow = true;
+        puff.receiveShadow = true;
+        g.add(puff);
+      });
+      scene.add(g);
+      swayGroups.push({ obj: g, phase: rand() * 6.28, amp: 0.005 });
+    }
+    addUmbrellaPine(16.6, -6.4, 1.15);
+    addUmbrellaPine(-16.2, 4.6, 1.25);
+
+    // --- ROLLING TUSCAN HILLS & DISTANT HILLTOP TOWN SILHOUETTE ---
+    const hillMat1 = new THREE.MeshStandardMaterial({ color: 0x5c7f3b, roughness: 0.95 });
+    const hillMat2 = new THREE.MeshStandardMaterial({ color: 0x4c6e38, roughness: 0.95 });
+    const hills = [
+      [-55, -75, 65, 16, 45, hillMat1],
+      [18, -88, 72, 18, 48, hillMat2],
+      [78, -68, 58, 15, 42, hillMat1],
+      [-78, -28, 46, 12, 52, hillMat2]
+    ];
+    hills.forEach(([hx, hz, rx, ry, rz, mat]) => {
+      const h = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 14), mat);
+      h.scale.set(rx, ry, rz);
+      h.position.set(hx, -ry * 0.45, hz);
+      scene.add(h);
+    });
+    // Distant hilltop village (Pienza-style silhouette on ridge!)
+    const townMat = new THREE.MeshStandardMaterial({ color: 0x7e6d5d, roughness: 0.9 });
+    const townGroup = new THREE.Group();
+    townGroup.position.set(6, 9.2, -82);
+    for (let i = 0; i < 9; i++) {
+      const b = new THREE.Mesh(new THREE.BoxGeometry(2.2 + (i % 3), 2.2 + (i % 4) * 0.6, 2.2), townMat);
+      b.position.set((i - 4) * 2.1, 0.8, (i % 2) * 1.4);
+      townGroup.add(b);
+    }
+    // Bell tower spire
+    const tower = new THREE.Mesh(new THREE.BoxGeometry(1.1, 6.2, 1.1), townMat);
+    tower.position.set(-1.5, 2.8, 0);
+    townGroup.add(tower);
+    scene.add(townGroup);
+
+    // --- LOAD TUSCANY VILLA GLB ---
+    let windowGlassMat = null;
     const loader = new GLTFLoader();
-    loader.load('./oresundstag_4513.glb?t=' + Date.now(), (gltf) => {
+    loader.load('./tuscany_villa.glb?t=' + Date.now(), (gltf) => {
       const model = gltf.scene;
-      trainModel = model;
       let triCount = 0;
       model.traverse((obj) => {
         if (obj.isMesh) {
           obj.castShadow = true;
           obj.receiveShadow = true;
           if (obj.geometry.index) triCount += obj.geometry.index.count / 3;
+          if (obj.material && obj.material.name === 'WindowGlass') {
+            windowGlassMat = obj.material;
+          }
         }
       });
       scene.add(model);
       document.getElementById('model-stats').textContent =
-        `三角形數：${Math.round(triCount).toLocaleString()} · 2 節車廂 · 拖曳旋轉 / 滾輪縮放`;
+        `三角形數：${Math.round(triCount).toLocaleString()} · 主屋 + 暖橘小屋 + 庭院家具 · 拖曳旋轉 / 滾輪縮放`;
       document.getElementById('loading').classList.add('hidden');
     }, undefined, (err) => {
       console.error(err);
       document.getElementById('loading').textContent = '載入失敗：' + err.message;
     });
 
-    // --- UI INTERACTIONS ---
+    // --- UI & CAMERA PRESETS ---
     const infoToggle = document.getElementById('info-toggle');
     const infoCard = document.getElementById('info-card');
     infoToggle.addEventListener('click', () => infoCard.classList.toggle('open'));
@@ -611,20 +643,20 @@
     settingsToggle.addEventListener('click', () => controlsPanel.classList.toggle('open'));
 
     const camPresets = {
-      photo: { pos: [5.6, 2.35, 24.5], target: [0.2, 1.9, 10.5], label: '照片視角' },
-      nose:  { pos: [2.8, 2.1, 21.8],  target: [0.0, 2.1, 16.0], label: '車頭 4513' },
-      clock: { pos: [3.2, 3.3, 21.8],  target: [3.4, 3.2, 16.0], label: '月台招牌與時鐘' },
-      side:  { pos: [-38.0, 4.0, -1.8], target: [0.0, 2.0, -1.8], label: '側面全景' },
-      roof:  { pos: [8.5, 8.8, 4.5],   target: [0.0, 4.2, -4.5], label: '車頂集電弓' }
+      photo1: { pos: [1.2, 2.5, 16.5],  target: [-2.2, 2.8, -1.2], label: '照片視角 1' },
+      photo2: { pos: [9.8, 2.8, 21.5],  target: [3.2, 2.6, -2.5],  label: '照片視角 2' },
+      loggia: { pos: [4.2, 6.2, 9.5],   target: [-0.8, 4.8, 2.0],  label: '二樓石柱陽台' },
+      garden: { pos: [10.8, 2.6, 11.2], target: [6.2, 1.1, 4.6],   label: '庭院烤爐與木椅' },
+      aerial: { pos: [22.0, 22.0, 26.0],target: [2.0, 1.5, -4.0],  label: '莊園空拍' }
     };
 
     let targetCamPos = null;
     let targetLookAt = null;
+    let currentTimeMode = 'day';
 
     document.querySelectorAll('[data-cam]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const key = btn.dataset.cam;
-        const p = camPresets[key];
+        const p = camPresets[btn.dataset.cam];
         targetCamPos = new THREE.Vector3(...p.pos);
         targetLookAt = new THREE.Vector3(...p.target);
         document.querySelectorAll('[data-cam]').forEach(b => b.classList.remove('active'));
@@ -634,21 +666,42 @@
       });
     });
 
-    document.querySelectorAll('[data-scene]').forEach(btn => {
+    document.querySelectorAll('[data-time]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const mode = btn.dataset.scene;
-        document.querySelectorAll('[data-scene]').forEach(b => b.classList.remove('active'));
+        const mode = btn.dataset.time;
+        currentTimeMode = mode;
+        document.querySelectorAll('[data-time]').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        if (mode === 'station') {
-          stationGroup.visible = true;
-          studioGroup.visible = false;
-          scene.background.setHex(0x9aa6b2);
-          scene.fog = new THREE.FogExp2(0x9aa6b2, 0.011);
+        skyMat.map = createSkyTexture(mode);
+        skyMat.needsUpdate = true;
+
+        if (mode === 'day') {
+          scene.fog.color.setHex(0x7ca7d9);
+          hemiLight.intensity = 1.05;
+          sunLight.color.setHex(0xfff5e4);
+          sunLight.intensity = 2.15;
+          sunLight.position.set(28, 32, 24);
+          fireLight.intensity = 0;
+          flameMat.opacity = 0;
+          if (windowGlassMat) windowGlassMat.emissive.setHex(0x000000);
+        } else if (mode === 'sunset') {
+          scene.fog.color.setHex(0xc98a63);
+          hemiLight.intensity = 0.72;
+          sunLight.color.setHex(0xff9c52);
+          sunLight.intensity = 2.45;
+          sunLight.position.set(-34, 11, 18);
+          fireLight.intensity = 2.2;
+          flameMat.opacity = 0.85;
+          if (windowGlassMat) windowGlassMat.emissive.setHex(0x553010);
         } else {
-          stationGroup.visible = false;
-          studioGroup.visible = true;
-          scene.background.setHex(0x161b24);
-          scene.fog = new THREE.FogExp2(0x161b24, 0.008);
+          scene.fog.color.setHex(0x1b2842);
+          hemiLight.intensity = 0.36;
+          sunLight.color.setHex(0x7ea2d6);
+          sunLight.intensity = 0.55;
+          sunLight.position.set(-18, 22, -16);
+          fireLight.intensity = 4.2;
+          flameMat.opacity = 0.95;
+          if (windowGlassMat) windowGlassMat.emissive.setHex(0xffaa44);
         }
         controlsPanel.classList.remove('open');
       });
@@ -657,87 +710,12 @@
     const autoBtn = document.getElementById('btn-autorotate');
     autoBtn.addEventListener('click', () => {
       controls.autoRotate = !controls.autoRotate;
-      controls.autoRotateSpeed = 1.2;
+      controls.autoRotateSpeed = 0.8;
       autoBtn.textContent = '自動旋轉：' + (controls.autoRotate ? '開' : '關');
       autoBtn.classList.toggle('active', controls.autoRotate);
     });
 
-    // --- TRAIN DEPARTURE & ARRIVAL CYCLE ---
-    const launchBtn = document.getElementById('launch-btn');
-    let stateTimer = 0;
-    let trainSpeed = 0;
-    const DEPART_CLEAR_Z = 95;
-    const ARRIVE_START_Z = -105;
-    const WAIT_DURATION = 2.0;
-
-    function setLaunchUI(text, busy) {
-      launchBtn.textContent = text;
-      launchBtn.disabled = busy;
-      launchBtn.classList.toggle('busy', busy);
-    }
-
-    launchBtn.addEventListener('click', () => {
-      if (!trainModel || trainState !== 'docked') return;
-      trainState = 'departing';
-      trainSpeed = 0.6;
-      stateTimer = 0;
-      setLaunchUI('🚆 列車離站中...', true);
-      updateDepartureBoard(new Date(), true);
-    });
-
-    function updateTrainMotion(dt) {
-      if (!trainModel || trainState === 'docked') return;
-
-      if (trainState === 'departing') {
-        // Smooth railway acceleration forward (+Z)
-        trainSpeed = Math.min(28, trainSpeed + dt * 5.2);
-        trainModel.position.z += trainSpeed * dt;
-        // Subtle rail vibration
-        trainModel.position.y = Math.sin(performance.now() * 0.025) * 0.004 * Math.min(1, trainSpeed / 12);
-        if (trainModel.position.z >= DEPART_CLEAR_Z) {
-          trainModel.visible = false;
-          trainState = 'waiting';
-          stateTimer = 0;
-          setLaunchUI('⏳ 下一班列車即將進站...', true);
-          updateDepartureBoard(new Date(), true);
-        }
-      } else if (trainState === 'waiting') {
-        stateTimer += dt;
-        if (stateTimer >= WAIT_DURATION) {
-          trainModel.position.z = ARRIVE_START_Z;
-          trainModel.position.y = 0;
-          trainModel.visible = true;
-          trainState = 'arriving';
-          trainSpeed = 24;
-          setLaunchUI('🚆 新列車進站靠站中...', true);
-          updateDepartureBoard(new Date(), true);
-        }
-      } else if (trainState === 'arriving') {
-        // Smooth railway deceleration to exact stop at z = 0
-        const distLeft = -trainModel.position.z;
-        // Target speed proportional to sqrt(2 * a * d) for natural braking feel
-        const targetSpeed = Math.min(24, Math.max(0.8, Math.sqrt(Math.max(0, distLeft) * 6.8)));
-        trainSpeed += (targetSpeed - trainSpeed) * Math.min(1, dt * 4.5);
-        trainModel.position.z += trainSpeed * dt;
-        trainModel.position.y = Math.sin(performance.now() * 0.025) * 0.003 * Math.min(1, trainSpeed / 12);
-        if (trainModel.position.z >= 0) {
-          trainModel.position.z = 0;
-          trainModel.position.y = 0;
-          trainSpeed = 0;
-          trainState = 'docked';
-          setLaunchUI('🚆 起動發車', false);
-          updateDepartureBoard(new Date(), true);
-        }
-      }
-    }
-
-    const animClock = new THREE.Clock();
-
-    controls.addEventListener('start', () => {
-      targetCamPos = null;
-      targetLookAt = null;
-    });
-
+    controls.addEventListener('start', () => { targetCamPos = null; targetLookAt = null; });
     window.addEventListener('resize', () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
@@ -746,15 +724,20 @@
 
     function animate() {
       requestAnimationFrame(animate);
-      const dt = Math.min(animClock.getDelta(), 0.05);
-      updateStationClock();
-      updateTrainMotion(dt);
+      const tSec = performance.now() * 0.001;
+      for (const s of swayGroups) {
+        s.obj.rotation.z = Math.sin(tSec * 1.15 + s.phase) * s.amp;
+      }
+      if (currentTimeMode !== 'day') {
+        const flicker = 0.85 + Math.sin(performance.now() * 0.015) * 0.15 + Math.cos(performance.now() * 0.027) * 0.1;
+        fireLight.intensity = (currentTimeMode === 'twilight' ? 4.2 : 2.2) * flicker;
+        flameMesh.scale.set(1, 0.85 + flicker * 0.25, 1);
+      }
       if (targetCamPos && targetLookAt) {
         camera.position.lerp(targetCamPos, 0.08);
         controls.target.lerp(targetLookAt, 0.08);
         if (camera.position.distanceTo(targetCamPos) < 0.05) {
-          targetCamPos = null;
-          targetLookAt = null;
+          targetCamPos = null; targetLookAt = null;
         }
       }
       controls.update();
